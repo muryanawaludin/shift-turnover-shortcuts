@@ -6,7 +6,7 @@ from common import *
 from scipy.stats import wilcoxon, spearmanr
 from scipy.optimize import linear_sum_assignment
 rows=[]
-for f in ['base_tab','base_text','base_lda','base_bertopic']:
+for f in ['base_tab','base_text']:  # B4/B5 are added in tests_v11.py
     p=f'{WORK}/res/{f}.csv'
     if os.path.exists(p): r=pd.read_csv(p); r['cond']=r.model.str.contains(r'\(neut\)').map({True:'neut',False:'orig'}); rows.append(r)
 SH=[pickle.load(open(p,'rb')) for p in sorted(glob.glob(WORK+'/res/shift_*.pkl'))]

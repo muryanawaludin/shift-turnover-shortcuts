@@ -1,8 +1,8 @@
-# Shortcut-aware evaluation of turnover signal detection from online employee reviews (SHIFT)
+# Shortcut-aware evaluation of former-employee detection from online employee reviews (SHIFT)
 
 Code and results for the article:
 
-> Awaludin, Muryan., Prihandoko, Fitrianingsih. *Telling Us Why They Left, or Just That They Left? A Shortcut-Aware Evaluation of Explainable Turnover Signal Detection from Online Employee Reviews.* Submitted to the Journal of Universal Computer Science.
+> Awaludin, Muryan., Prihandoko, Fitrianingsih. *Telling Us Why They Left, or Just That They Left? A Shortcut-Aware Evaluation of Explainable Former-Employee Detection from Online Employee Reviews.* Submitted to the Journal of Universal Computer Science.
 
 The study shows that reviews by former employees can be recognised from tense and departure phrases alone, measures how much of the text signal this shortcut explains, and evaluates SHIFT, an explainable model that fuses structured ratings with hierarchical themes from sentence embeddings.
 
@@ -53,10 +53,16 @@ The full pipeline takes about seven hours on 4 CPU cores. The steps and their or
 
 | File | Content | In the article |
 |---|---|---|
-| `results/summary.csv` | Mean and SD of PR-AUC, ROC-AUC, Brier, ECE per model | Table 4, Figure 2 |
-| `results/all_runs.csv` | Metrics for every model, seed and fold | Tables 4-6 |
-| `results/tests.csv` | Wilcoxon signed-rank tests with Holm correction | Table 5 |
-| `results/tests_nadeau_bengio.csv` | Corrected resampled t-tests | Table 5 |
+| `results/summary_rev.csv` | Mean and SD of PR-AUC, ROC-AUC, Brier, ECE per model, B4/B5 on both text conditions (v1.1.0) | Table 4, Figure 2 |
+| `results/summary.csv` | Same, v1.0.0 (B4 and B5 on original text only; superseded) | |
+| `results/all_runs_rev.csv` | Metrics for every model, seed and fold (v1.1.0) | Tables 4-6 |
+| `results/all_runs.csv` | Same, v1.0.0 (superseded) | |
+| `results/tests_rev.csv` | 15 planned tests: Wilcoxon and Nadeau-Bengio, both Holm-adjusted (v1.1.0) | Table 5 |
+| `results/tests.csv`, `results/tests_nadeau_bengio.csv` | Same, v1.0.0 (superseded) | |
+| `results/base_lda_*.csv`, `results/base_bertopic_*.csv` | B4 and B5 per run, original and neutralised text | Table 4 |
+| `results/placebo_tfidf.csv`, `results/placebo_shift.csv` | Placebo task for the neutraliser | Table 6, Section 6.3 |
+| `results/finetune.csv` | B7 fine-tuned MiniLM and matched TF-IDF, seed 0 | Table 6, Section 6.3 |
+| `results/firm_robustness.csv` | Firm-weighted, large-firm and within-firm metrics | Section 6.4 |
 | `results/levels.csv` | Selected k*, k_coh, tau, NPMI and inner-validation scores per run | Section 6.2, Figure 3 |
 | `results/alt_splits.csv`, `results/shift_temporal.csv` | Random and temporal splits | Table 7 |
 | `results/transfer.csv` | Transfer to Indonesian reviews | Table 8 |
@@ -71,3 +77,9 @@ Code: MIT (see `LICENSE`). Files derived from the CC BY-SA 4.0 datasets (`data/s
 ## Citation
 
 See `CITATION.cff`. Please also cite the two Kaggle datasets.
+
+## Changes in v1.1.0
+
+- B4 (LDA) and B5 (BERTopic-style) are now run on original and on neutralised text, 25 runs each. In v1.0.0 both were run on original text only, and B5 on one seed.
+- New: placebo task for the neutraliser (`placebo.py`, `placebo_shift.py`), fine-tuned transformer B7 (`finetune.py`), firm-level robustness (`firm_robustness.py`), recomputed planned tests (`tests_v11.py`) and revised Figure 2 (`fig2.py`).
+- `finetune.py` needs the Hugging Face `transformers` package and the same encoder as `SHIFT_MODEL`.
